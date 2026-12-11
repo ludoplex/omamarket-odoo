@@ -31,6 +31,15 @@ Remove `~/.local/share/omamarket` and `~/.cache/omamarket` as well if no other O
 
 The helper's source, tests and build script live in the Omamarket repository under `helper/`. This repository holds only the QML plugin, the installer script and the pinned helper lock; it is generated from `omamarket-lanes/template` and re-generated on every Omamarket release.
 
+## Testing
+
+No hosted CI runs for this repository. Run these from a clean clone before you push.
+
+```sh
+git ls-files '*.sh' '*.bash' | xargs -r shellcheck -S warning
+git ls-files '*.sh' | xargs -r -n1 sh -n
+```
+
 ## License
 
 MIT. See `LICENSE`.
